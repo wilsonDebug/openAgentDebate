@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenSpec Requirement",
+  "type": "object",
+  "required": ["id", "version", "title", "status", "type", "description"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the requirement (e.g., REQ-001)"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["Functional", "Non-Functional", "Security", "Performance"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["New", "Review", "Approved", "Verified", "Deprecated"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"]
+    },
+    "description": {
+      "type": "string"
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "test_cases": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "action": { "type": "string" },
+          "user": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+.avatar-nameplate {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #ddd;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    user-select: none;
+    pointer-events: none;
+}
+
+.avatar-nameplate.speaking {
+    background: #FFFF00; /* Yellow */
+    color: #000;
+    border: 2px solid #000;
+    font-size: 18px; /* Scale up */
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+    /* animation: elasticBounce 1s infinite alternate cubic-bezier(0.68, -0.55, 0.265, 1.55); */
+    /* Removed CSS animation to sync with 3D character jump */
+}
+
+.avatar-nameplate.judge {
+    font-size: 16px;
+    background: #fff;
+    border: 2px solid #333;
+}
+
+.avatar-nameplate.selected {
+    color: #FFFF00; /* Yellow */
+    border-color: #FFFF00;
+    text-shadow: 0 0 2px rgba(0,0,0,0.8);
+    background: rgba(0, 0, 0, 0.7); /* Darker background for contrast */
+}
+
+@keyframes elasticBounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}

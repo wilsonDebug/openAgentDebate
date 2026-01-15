@@ -1,0 +1,217 @@
+.chair-list-container {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.chair-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.chair-list-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chair-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center; /* Center items */
+  min-height: 80px;
+}
+
+.participant-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: grab;
+  transition: all 0.2s ease;
+  padding: 5px;
+  width: 70px; /* Fixed width for alignment */
+}
+
+.participant-item:active {
+  cursor: grabbing;
+}
+
+.visual-wrapper {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.person-layer {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  transition: transform 0.2s;
+}
+
+.chair-layer {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* Interaction Effects */
+.participant-item:hover .person-layer {
+  transform: translateY(-2px);
+}
+
+.participant-item:hover .visual-wrapper {
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.participant-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #666;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Status Indicators */
+.status-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background-color: #ccc;
+  z-index: 3;
+}
+
+.participant-item.online .status-dot {
+  background-color: #4CAF50;
+}
+
+.participant-item.offline .status-dot {
+  background-color: #F44336;
+}
+
+.participant-item.busy .status-dot {
+  background-color: #FFC107;
+}
+
+/* Speaking State - Highlighting */
+.participant-item.speaking .visual-wrapper {
+  animation: bounce 1s infinite;
+}
+
+.participant-item.speaking .person-layer svg circle {
+  fill: #FFEB3B; /* Highlight head */
+}
+
+.participant-item.speaking::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(33, 150, 243, 0.15);
+  z-index: 0;
+  animation: ripple 1.5s infinite;
+}
+
+.speaking-badge {
+  position: absolute;
+  top: -15px;
+  background: #2196F3;
+  color: white;
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 4;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -5px;
+  left: -5px; /* Move to left to avoid conflict with status dot */
+  background: #F44336;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 5;
+}
+
+.participant-item:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Dragging */
+.participant-item.dragging {
+  opacity: 0.5;
+  transform: scale(1.1);
+  z-index: 100;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes ripple {
+  0% { width: 40px; height: 40px; opacity: 0.8; }
+  100% { width: 70px; height: 70px; opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chair-list-container {
+    padding: 10px;
+    width: 90%;
+    margin: 0 auto 10px auto;
+  }
+  
+  .participant-item {
+    width: 55px;
+  }
+  
+  .visual-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .delete-btn {
+    opacity: 1;
+  }
+}

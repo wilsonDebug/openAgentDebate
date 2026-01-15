@@ -1,0 +1,18 @@
+id: REQ-TEMPLATE
+version: 1.0.0
+title: Requirement Title
+type: Functional
+status: New
+priority: Medium
+description: >
+  Detailed description of the requirement.
+acceptance_criteria:
+  - Criteria 1
+  - Criteria 2
+traceability:
+  source: Stakeholder/Document
+  test_cases: []
+history:
+  - date: 2026-01-01
+    action: Created
+    user: system

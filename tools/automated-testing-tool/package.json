@@ -1,0 +1,34 @@
+{
+  "name": "automated-testing-tool",
+  "version": "1.0.0",
+  "description": "无头浏览器自动化测试工具，支持屏幕截图和视频录制",
+  "main": "src/index.js",
+  "bin": {
+    "test-runner": "cli.js"
+  },
+  "scripts": {
+    "test": "node cli.js --url http://localhost:5173 --test legend-button",
+    "screenshot": "node cli.js --url http://localhost:5173 --screenshot --frequency 1000",
+    "record": "node cli.js --url http://localhost:5173 --record --output ./test-output"
+  },
+  "keywords": [
+    "headless",
+    "browser",
+    "testing",
+    "screenshot",
+    "video-recording",
+    "puppeteer"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^21.0.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "yargs": "^17.7.2",
+    "fs-extra": "^11.1.1",
+    "uuid": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

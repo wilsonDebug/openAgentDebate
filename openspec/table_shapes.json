@@ -1,0 +1,215 @@
+{
+  "spec": {
+    "version": "1.0.0",
+    "name": "TableShapes",
+    "description": "辩论系统中桌子形状的标准化定义",
+    "types": [
+      {
+        "name": "RoundTable",
+        "description": "圆形桌子，支持单桌和多桌布局",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "桌子唯一标识符",
+            "constraints": "必填，唯一"
+          },
+          "count": {
+            "type": "number",
+            "description": "每张桌子的人数",
+            "constraints": "必填，正整数，最大值30",
+            "default": 8
+          },
+          "radius": {
+            "type": "number",
+            "description": "桌子半径",
+            "constraints": "必填，正数，最小值0.8",
+            "default": 2.5
+          },
+          "position": {
+            "type": "array",
+            "description": "桌子在3D空间中的位置",
+            "constraints": "必填，包含x,y,z三个数值",
+            "default": [0, 0, 0]
+          }
+        },
+        "validationRules": [
+          "count必须是正整数",
+          "radius必须大于等于0.8"
+        ],
+        "interactionRules": [
+          "多桌布局时，桌子之间需要保持至少2.0单位的间距",
+          "相机位置需要根据桌子数量自动调整"
+        ]
+      },
+      {
+        "name": "RectangularTable",
+        "description": "矩形桌子，适合正式辩论场景",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "桌子唯一标识符",
+            "constraints": "必填，唯一"
+          },
+          "length": {
+            "type": "number",
+            "description": "桌子长度",
+            "constraints": "必填，正数，最小值2.0",
+            "default": 4.0
+          },
+          "width": {
+            "type": "number",
+            "description": "桌子宽度",
+            "constraints": "必填，正数，最小值1.4，最大值1.6",
+            "default": 1.4
+          },
+          "position": {
+            "type": "array",
+            "description": "桌子在3D空间中的位置",
+            "constraints": "必填，包含x,y,z三个数值",
+            "default": [0, 0, 0]
+          }
+        },
+        "validationRules": [
+          "length必须大于等于2.0",
+          "width必须在1.4到1.6之间"
+        ],
+        "interactionRules": [
+          "长度根据人数自动计算，每边可坐人数为总人数的一半",
+          "相机位置需要根据桌子长度自动调整"
+        ]
+      },
+      {
+        "name": "OvalTable",
+        "description": "椭圆形桌子，结合了圆形和矩形的优点",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "桌子唯一标识符",
+            "constraints": "必填，唯一"
+          },
+          "length": {
+            "type": "number",
+            "description": "桌子长度",
+            "constraints": "必填，正数，最小值2.0",
+            "default": 4.0
+          },
+          "width": {
+            "type": "number",
+            "description": "桌子宽度",
+            "constraints": "必填，正数，最小值1.4，最大值1.6",
+            "default": 1.4
+          },
+          "position": {
+            "type": "array",
+            "description": "桌子在3D空间中的位置",
+            "constraints": "必填，包含x,y,z三个数值",
+            "default": [0, 0, 0]
+          }
+        },
+        "validationRules": [
+          "length必须大于等于2.0",
+          "width必须在1.4到1.6之间",
+          "长度必须大于宽度"
+        ],
+        "interactionRules": [
+          "长度根据人数自动计算，每边可坐人数为总人数的一半",
+          "相机位置与矩形桌子相同"
+        ]
+      },
+      {
+        "name": "TheaterLayout",
+        "description": "剧场式布局，包含舞台和观众席",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "布局唯一标识符",
+            "constraints": "必填，唯一"
+          },
+          "rows": {
+            "type": "number",
+            "description": "观众席行数",
+            "constraints": "必填，正整数，最大值10",
+            "default": 5
+          },
+          "seatsPerRow": {
+            "type": "number",
+            "description": "每排座位数",
+            "constraints": "必填，正整数，最大值16",
+            "default": 8
+          },
+          "stageWidth": {
+            "type": "number",
+            "description": "舞台宽度",
+            "constraints": "必填，正数，最小值4.0",
+            "default": 8.0
+          },
+          "stageDepth": {
+            "type": "number",
+            "description": "舞台深度",
+            "constraints": "必填，正数，最小值2.0",
+            "default": 4.0
+          },
+          "position": {
+            "type": "array",
+            "description": "布局在3D空间中的位置",
+            "constraints": "必填，包含x,y,z三个数值",
+            "default": [0, 0, 0]
+          }
+        },
+        "validationRules": [
+          "rows必须是正整数，最大值10",
+          "seatsPerRow必须是正整数，最大值16",
+          "stageWidth必须大于等于4.0",
+          "stageDepth必须大于等于2.0"
+        ],
+        "interactionRules": [
+          "舞台用于放置辩论角色，观众席用于放置其他参与者",
+          "相机位置固定为[0, 10, 15]，提供最佳观察视角"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "from": "RoundTable",
+        "to": "RectangularTable",
+        "type": "alternative",
+        "description": "RoundTable和RectangularTable是互斥的桌子类型"
+      },
+      {
+        "from": "OvalTable",
+        "to": "RectangularTable",
+        "type": "similar",
+        "description": "OvalTable在布局计算上与RectangularTable类似"
+      },
+      {
+        "from": "TheaterLayout",
+        "to": "RoundTable",
+        "type": "alternative",
+        "description": "TheaterLayout是一种特殊的布局，与其他桌子类型互斥"
+      }
+    ],
+    "validation": {
+      "requiredFields": ["id", "count", "radius"],
+      "rangeChecks": {
+        "count": { "min": 2, "max": 30 },
+        "radius": { "min": 0.8 },
+        "length": { "min": 2.0 },
+        "width": { "min": 1.4, "max": 1.6 }
+      },
+      "typeChecks": {
+        "id": "string",
+        "count": "number",
+        "radius": "number",
+        "position": "array"
+      }
+    },
+    "errorHandling": {
+      "messages": {
+        "MISSING_REQUIRED_FIELD": "缺少必填字段: {field}",
+        "INVALID_RANGE": "字段 {field} 的值 {value} 超出有效范围 [{min}, {max}]",
+        "INVALID_TYPE": "字段 {field} 的类型无效，期望 {expected}，实际 {actual}",
+        "DUPLICATE_ID": "ID {id} 已存在"
+      }
+    }
+  }
+}

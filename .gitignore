@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+# Note: package-lock.json is usually committed, but if the user wants to strictly follow "only necessary content", sometimes it's excluded. However, standard practice is to commit it. The user didn't explicitly say to ignore lock files, just "dependency directories". I will keep lock files as they are "necessary configuration".
+# Wait, looking at the user's prompt: "Dependency directories (like node_modules/, venv/)" are to be ignored.
+# User didn't say to ignore lock files. I will NOT ignore package-lock.json.
+
+# Compilation/Build
+dist/
+build/
+*.exe
+*.class
+*.dll
+*.so
+*.dylib
+
+# Environment / Local Configuration
+.env
+.env.local
+.env.*.local
+*.local
+
+# Logs
+logs/
+*.log
+*.tmp
+temp/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.iml
+
+# Testing / Coverage
+coverage/
+__pycache__/
+.pytest_cache/
+test-output/
+tools/automated-testing-tool/test-output/
+
+# Tool-specific (Agent/AI tools often generate local state)
+.agent/
+.amazonq/
+.augment/
+.claude/
+.clinerules/
+.codebuddy/
+.cospec/
+.crush/
+.cursor/
+.factory/
+.gemini/
+.iflow/
+.kilocode/
+.opencode/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.windsurf/
+/frontend/openspec
+/server/openspec

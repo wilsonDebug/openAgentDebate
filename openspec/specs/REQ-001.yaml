@@ -1,0 +1,22 @@
+id: REQ-001
+version: 1.0.0
+title: User Registration
+type: Functional
+status: Approved
+priority: High
+description: >
+  Users must be able to register with a username, password, and email.
+  Passwords must be hashed before storage.
+acceptance_criteria:
+  - System accepts valid email format
+  - Password must be at least 6 characters
+  - Unique username and email check
+traceability:
+  source: PRD-Auth-01
+  test_cases:
+    - TEST-REG-01
+    - TEST-REG-02
+history:
+  - date: "2026-01-05"
+    action: Created
+    user: admin

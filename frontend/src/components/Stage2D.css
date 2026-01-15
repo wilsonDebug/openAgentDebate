@@ -1,0 +1,161 @@
+.stage-2d-container {
+    width: 100%;
+    background: #f0f2f5;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.stage-floor {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: flex-end;
+    height: 180px; /* Sufficient height for standing */
+    padding-bottom: 20px;
+    perspective: 1000px;
+}
+
+.agent-2d {
+    position: relative;
+    width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth bounce */
+    transform-origin: bottom center;
+}
+
+/* --- Animation States --- */
+
+/* Sitting (Default) */
+.agent-2d.sitting {
+    transform: translateY(0) scale(1);
+}
+
+/* Standing (Speaking) */
+.agent-2d.standing {
+    transform: translateY(-20px) scale(1.1); /* Move up 20px, scale slightly */
+    z-index: 10;
+}
+
+/* Increase height visually via body stretching if needed, 
+   but translateY is safer for layout. 
+   User asked for "Height increase 40%". 
+   Let's simulate that by stretching the torso.
+*/
+.agent-2d.standing .torso {
+    height: 50px !important; /* vs 35px sitting */
+}
+
+/* --- Badge --- */
+.agent-badge {
+    position: absolute;
+    top: -40px; /* 10px above head (head is ~30px) */
+    width: 30px;
+    height: 30px;
+    background-color: var(--theme-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    
+    /* Initially hidden or just visible? User says "Show when speaking" */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.agent-2d.standing .agent-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Character Parts --- */
+.character-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.head {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+.face {
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    width: 24px;
+    height: 20px;
+}
+
+.eye {
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+}
+.eye.left { left: 4px; }
+.eye.right { right: 4px; }
+
+.mouth {
+    width: 10px;
+    height: 2px;
+    background: white;
+    position: absolute;
+    bottom: 2px;
+    left: 7px;
+    border-radius: 2px;
+    transition: height 0.1s;
+}
+
+.mouth.talking {
+    height: 6px;
+    border-radius: 50%;
+    animation: talk 0.2s infinite alternate;
+}
+
+@keyframes talk {
+    from { height: 2px; }
+    to { height: 8px; }
+}
+
+.torso {
+    width: 30px;
+    height: 35px; /* Sitting height */
+    border-radius: 8px;
+    margin-top: -5px;
+    transition: height 0.4s ease; /* Smooth height transition */
+}
+
+.legs {
+    display: flex;
+    gap: 4px;
+    margin-top: -5px;
+}
+
+.leg {
+    width: 10px;
+    height: 20px;
+    background: #555;
+    border-radius: 0 0 5px 5px;
+}
+
+.agent-name {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}

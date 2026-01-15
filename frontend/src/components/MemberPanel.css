@@ -1,0 +1,222 @@
+
+/* Member Panel Styles */
+.member-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.panel-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.btn-refresh {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+  background: #eee;
+  transform: rotate(180deg);
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.member-item {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes highlightPulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); border-color: #4CAF50; }
+  70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); border-color: #4CAF50; }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.member-item.highlight-join {
+  animation: slideInRight 0.3s ease-out forwards, highlightPulse 2s infinite;
+  background-color: #f1f8e9;
+}
+
+.member-item:hover {
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.member-item.agent {
+  border-left: 3px solid #9C27B0;
+}
+
+.member-item.user {
+  border-left: 3px solid #4CAF50;
+}
+
+.member-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.member-role, .member-meta {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.member-status {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot.online { background: #4CAF50; }
+.status-dot.speaking { background: #FFC107; box-shadow: 0 0 5px #FFC107; }
+.status-dot.offline { background: #ccc; }
+
+.member-details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #eee;
+    font-size: 0.7rem;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge-verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+}
+
+.btn-report {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.btn-report:hover {
+    opacity: 1;
+}
+
+.panel-footer {
+  padding: 10px;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #aaa;
+  border-top: 1px solid #eee;
+  background: #fcfcfc;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+    font-size: 0.8rem;
+    padding: 20px 0;
+}
+
+.btn-exit {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+}
+
+.btn-exit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+.btn-exit:active {
+    transform: translateY(0);
+}
